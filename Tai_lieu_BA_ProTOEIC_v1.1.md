@@ -269,7 +269,7 @@ Người dùng vào mục Luyện đọc → duyệt/lọc đề → chọn đ�
 
 Sơ đồ cho thấy ứng dụng tương tác với những tác nhân và hệ thống bên ngoài nào.
 
-![Hình 5.1](images/image1.png)
+![Hình 5.1](images/hinh-5.1-so-do-ngu-canh.png)
 
 *Hình 5.1. Sơ đồ ngữ cảnh*
 
@@ -299,7 +299,7 @@ Sơ đồ Use Case tổng quát ở trang kế tiếp. Danh sách Use Case và �
 
 ### 5.2. Sơ đồ Use Case (tiếp)
 
-![Hình 5.2](images/image2.png)
+![Hình 5.2](images/hinh-5.2-so-do-use-case.png)
 
 *Hình 5.2. Sơ đồ Use Case của ProTOEIC Mobile. Học viên kế thừa quyền của Khách; UC-05, UC-06, UC-11 bao gồm (include) UC-17; UC-07 bao gồm UC-08.*
 
@@ -307,25 +307,25 @@ Sơ đồ Use Case tổng quát ở trang kế tiếp. Danh sách Use Case và �
 
 Có hai luồng làm bài. Hình 5.3a là luồng Thi thử: từ lúc chọn đề đến khi xem kết quả. Hình 5.3b là luồng Luyện tập: chấm ngay từng câu.
 
-![Hình 5.3a](images/image3.png)
+![Hình 5.3a](images/hinh-5.3a-1-thi-thu-bat-dau.png)
 
-![Hình 5.3a](images/image4.png)
+![Hình 5.3a](images/hinh-5.3a-2-thi-thu-lam-bai-nop-bai.png)
 
 *Hình 5.3a. Sơ đồ hoạt động luồng Thi thử: (trái) từ chọn đề đến bắt đầu; (phải) làm bài, nộp, chấm điểm, xem kết quả*
 
-![Hình 5.3b](images/image5.png)
+![Hình 5.3b](images/hinh-5.3b-luyen-tap-cham-ngay.png)
 
 *Hình 5.3b. Sơ đồ hoạt động luồng Luyện tập (chấm ngay)*
 
 ### 5.4. Sơ đồ trạng thái (State) của lượt làm bài
 
-![Hình 5.4](images/image6.png)
+![Hình 5.4](images/hinh-5.4-trang-thai-luot-thi.png)
 
 *Hình 5.4. Vòng đời một lượt thi thử (Attempt)*
 
 ### 5.5. Mô hình dữ liệu mức khái niệm (ERD)
 
-![Hình 5.5](images/image7.png)
+![Hình 5.5](images/hinh-5.5-erd.png)
 
 *Hình 5.5. ERD. Màu xanh dương: dữ liệu nội dung; màu xanh lá: dữ liệu theo người dùng; màu vàng: người dùng.*
 
@@ -708,7 +708,7 @@ SP = Story Points (thang 1, 2, 3, 5, 8). Sprint: S1-S4 (mỗi Sprint khoảng 2 
 
 ### 9.2. Sơ đồ điều hướng (Navigation Map)
 
-![Hình 9.1](images/image8.png)
+![Hình 9.1](images/hinh-9.1-so-do-dieu-huong.png)
 
 *Hình 9.1. Sơ đồ điều hướng. Màu vàng: màn hình mở đầu; màu xanh lá: thanh điều hướng; màu xanh dương: màn hình chức năng.*
 
@@ -739,7 +739,7 @@ SP = Story Points (thang 1, 2, 3, 5, 8). Sprint: S1-S4 (mỗi Sprint khoảng 2 
 
 Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họa, màu, kiểu chữ chính thức do nhóm UI/UX hoàn thiện trên Figma. Tên người dùng trong ảnh chỉ là dữ liệu mẫu.
 
-![Hình 9.2](images/image9.png)
+![Hình 9.2](images/hinh-9.2-scr01-dang-nhap-scr02-trang-chu.png)
 
 *Hình 9.2. SCR-01 Đăng nhập và SCR-02 Trang chủ*
 
@@ -766,7 +766,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Tiếp tục làm bài** | Mở bài dở gần nhất | Ẩn khi không có |
 | **Gợi ý hôm nay** | Đề xuất Part yếu, từ cần ôn | Ẩn khi chưa có dữ liệu |
 
-![Hình 9.3](images/image10.png)
+![Hình 9.3](images/hinh-9.3-scr03-danh-sach-de-scr04-chi-tiet-de.png)
 
 *Hình 9.3. SCR-03 Danh sách đề và SCR-04 Chi tiết đề*
 
@@ -792,7 +792,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Tải về dùng offline** | Tải đề, hiển thị tiến độ | Kiểm tra dung lượng |
 | **Xóa tiến độ** | Đặt lại đề | Phải xác nhận |
 
-![Hình 9.4](images/image11.png)
+![Hình 9.4](images/hinh-9.4-scr05-lam-bai-scr06-ket-qua.png)
 
 *Hình 9.4. SCR-05 Làm bài thi thử và SCR-06 Kết quả*
 
@@ -820,7 +820,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Nút Xem giải thích câu sai** | Mở chế độ xem lần lượt các câu sai | - |
 | **Nút Làm lại / Về Trang chủ** | Tạo lượt làm mới hoặc về Trang chủ | Hiển thị biểu tượng chờ đồng bộ nếu offline |
 
-![Hình 9.5](images/image12.png)
+![Hình 9.5](images/hinh-9.5-scr07-flashcard-scr08-cai-dat.png)
 
 *Hình 9.5. SCR-07 Flashcard từ vựng và SCR-08 Cài đặt*
 
@@ -847,7 +847,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Tuyển sinh, Liên hệ; Đăng xuất** | Mở thông tin; đăng xuất sau khi xác nhận | - |
 | **Thông báo trong app; Video & Khóa học** | Mở danh sách tương ứng | Hiện số chưa đọc |
 
-![Hình 9.6](images/image13.png)
+![Hình 9.6](images/hinh-9.6-scr13-viec-hom-nay-scr14-hoc.png)
 
 *Hình 9.6. SCR-13 Việc hôm nay và SCR-14 Học*
 
@@ -867,7 +867,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Thẻ Ngữ pháp, Từ vựng, Nghe, Đọc** | Mở mục tương ứng | Hiện số liệu tóm tắt |
 | **Video & Khóa học** | Mở danh sách bài giảng | Mức Could |
 
-![Hình 9.7](images/image14.png)
+![Hình 9.7](images/hinh-9.7-scr10-ngu-phap-scr15-luyen-tap.png)
 
 *Hình 9.7. SCR-10 Ngữ pháp và SCR-15 Luyện tập chấm ngay*
 
@@ -888,7 +888,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Giải thích** | Hiện ngay dưới phương án | Ẩn trước khi trả lời |
 | **Đánh dấu, Câu tiếp theo** | Lưu câu, chuyển câu | Câu cuối hiện tổng kết |
 
-![Hình 9.8](images/image15.png)
+![Hình 9.8](images/hinh-9.8-scr16-tu-vung-scr09-luyen-nghe.png)
 
 *Hình 9.8. SCR-16 Từ vựng và SCR-09 Luyện nghe*
 
@@ -910,7 +910,7 @@ Các wireframe là bản phác thảo độ trung thực thấp. Ảnh minh họ
 | **Phương án** | Chọn và chấm ngay | Khóa sau khi chọn |
 | **Transcript** | Hiện sau khi trả lời | Ẩn trước đó |
 
-![Hình 9.9](images/image16.png)
+![Hình 9.9](images/hinh-9.9-scr17-de-thi-thu-scr18-tien-do.png)
 
 *Hình 9.9. SCR-17 Đề thi thử và SCR-18 Tiến độ, Lịch sử*
 
