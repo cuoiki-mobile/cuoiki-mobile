@@ -55,7 +55,7 @@ Tài liệu BA cho S1-S3 mỗi Sprint 2 tuần và S4 chỉ 1 tuần. S4 ở đ�
 | Sprint | Việc | User Story | Ngày |
 |---|---|---|---|
 | S1 | Khung dự án, gọi API, tự làm mới token, Room | - | 2 |
-| S1 | Đăng ký, đăng nhập, quên mật khẩu | US-01, US-02, US-03 | 2 |
+| S1 | Đăng ký, đăng nhập (bỏ quên mật khẩu, US-03) | US-01, US-02 | 2 |
 | S1 | Danh sách, lọc, tìm, chi tiết đề, chế độ khách | US-04, US-05, US-06, US-07 | 2 |
 | S2 | Màn hình luyện tập chấm ngay, Part 5-7 | US-08, US-09, US-25, US-35 | 4 |
 | S2 | Hàng đợi đồng bộ, gắn với từng người dùng | - | 2 |

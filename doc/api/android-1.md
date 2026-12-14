@@ -18,7 +18,7 @@ Flow 01, 02, 03, 06, 07, 10 và phần làm thêm của flow 12. Quy ước chun
 | S4 | Tải đề offline | `GET /exams/:id/package` |
 | Làm thêm | Thông tin, phản hồi, video, tiến độ chung | `/info`, `/feedback`, `/videos`, `GET /practice/progress` |
 
-**Quên mật khẩu (US-03) không có API.** Plan backend đã bỏ phần này vì hệ thống không gửi email, nhưng [phân công của nhóm](../README.md#5-android-1-khung-app-luyện-tập-offline) vẫn ghi. Đừng làm màn hình này trước khi nhóm chốt lại.
+**Không làm quên mật khẩu (US-03).** Nhóm đã bỏ chức năng này, nên màn hình Đăng nhập không có nút Quên mật khẩu.
 
 Đăng nhập vân tay cũng không có API riêng. App dùng vân tay để mở khóa refresh token đã lưu trên máy.
 

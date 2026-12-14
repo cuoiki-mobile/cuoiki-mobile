@@ -1,4 +1,4 @@
-# Flow 01. Tài khoản: đăng ký, đăng nhập, quên mật khẩu
+# Flow 01. Tài khoản: đăng ký, đăng nhập
 
 **Màn hình:** SCR-01  
 **Use Case:** UC-01, UC-02, UC-03
@@ -6,7 +6,6 @@
 ## Chuẩn bị
 
 - Một email chưa dùng và một tài khoản đã có sẵn.
-- Mở được hộp thư của tài khoản đó để nhận email đặt lại mật khẩu.
 - Có mạng.
 
 ## Luồng chính
@@ -60,7 +59,9 @@ Yêu cầu: FR-02 (Must) · Sprint: S1 · SP: 3
 | BS-01.5 | 1. Vào Cài đặt, bấm Đăng xuất và xác nhận.<br>2. Tắt app, mở lại. | Phiên đã bị xóa, phải đăng nhập lại | FR-02 |  |
 | BS-01.6 | 1. Đã đăng nhập trước đó, máy có cảm biến.<br>2. Bấm Đăng nhập vân tay. | Vào Trang chủ. Máy không có cảm biến thì không hiện nút này | MR-08 |  |
 
-### US-03
+### US-03 (đã bỏ)
+
+Nhóm không làm chức năng này vì hệ thống không gửi email. Bỏ qua TC-07 khi test.
 
 > Là học viên, tôi muốn đặt lại mật khẩu khi quên để vào lại tài khoản.
 

@@ -4,7 +4,7 @@ Tách từ [tài liệu BA ProTOEIC v1.1](../Tai_lieu_BA_ProTOEIC_v1.1.md). Mỗ
 
 | Flow | Tên | User Story | Sprint | Số test |
 |---|---|---|---|---|
-| 01 | [Tài khoản: đăng ký, đăng nhập, quên mật khẩu](01-tai-khoan.md) | US-01, US-02, US-03 | S1 | 13 |
+| 01 | [Tài khoản: đăng ký, đăng nhập](01-tai-khoan.md) | US-01, US-02 (US-03 đã bỏ) | S1 | 12 |
 | 02 | [Khám phá đề: xem, lọc, tìm](02-kham-pha-de.md) | US-04, US-05, US-06, US-07 | S1 | 8 |
 | 03 | [Luyện tập theo Part, chấm ngay](03-luyen-tap-cham-ngay.md) | US-25, US-08, US-09, US-35, US-36 | S2, S3, Dự phòng | 13 |
 | 04 | [Thi thử 200 câu / 120 phút](04-thi-thu.md) | US-37, US-12, US-10, US-11 | S2, S3 | 15 |
