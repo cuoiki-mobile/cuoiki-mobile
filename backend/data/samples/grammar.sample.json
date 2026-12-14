@@ -1,0 +1,27 @@
+{
+  "kind": "grammar",
+  "topics": [
+    {
+      "code": "passive-voice",
+      "title": "Câu bị động",
+      "orderNo": 1,
+      "lessons": [
+        {
+          "code": "lesson-1",
+          "title": "Cấu trúc câu bị động",
+          "content": "Câu bị động dùng be + quá khứ phân từ (V3/ed)."
+        }
+      ],
+      "questions": [
+        {
+          "orderNo": 1,
+          "content": "The package ------- yesterday.",
+          "options": { "A": "delivered", "B": "was delivered", "C": "delivers", "D": "is deliver" },
+          "answer": "B",
+          "explanation": "Gói hàng được giao, thời điểm trong quá khứ.",
+          "difficulty": "easy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "vocab",
+  "sets": [
+    {
+      "code": "toeic-600",
+      "name": "600 từ TOEIC",
+      "topics": [
+        {
+          "code": "contracts",
+          "name": "Hợp đồng",
+          "words": [
+            {
+              "word": "agreement",
+              "ipa": "/əˈɡriːmənt/",
+              "meaning": "thỏa thuận",
+              "example": "Both sides signed the agreement."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

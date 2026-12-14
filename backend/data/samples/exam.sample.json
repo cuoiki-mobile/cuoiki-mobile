@@ -1,0 +1,72 @@
+{
+  "kind": "exam",
+  "code": "sample-full",
+  "title": "Đề mẫu để xem cấu trúc file",
+  "setName": "Đề tự soạn",
+  "year": 2024,
+  "type": "full",
+  "durationMin": 120,
+  "source": "Nhóm tự soạn",
+  "coverUrl": null,
+  "groups": [
+    {
+      "key": "p1-1",
+      "partNo": 1,
+      "imageUrl": "https://example.com/p1-1.jpg",
+      "imageBytes": 120000,
+      "audioUrl": "https://example.com/p1-1.mp3",
+      "audioBytes": 300000,
+      "transcript": "(A) She is watering a plant. (B) She is closing a window. (C) She is moving a chair. (D) She is reading a book."
+    },
+    {
+      "key": "p2-1",
+      "partNo": 2,
+      "audioUrl": "https://example.com/p2-1.mp3",
+      "audioBytes": 200000,
+      "transcript": "When does the store open? (A) At nine o'clock. (B) On the second floor. (C) Yes, it does."
+    },
+    {
+      "key": "p6-1",
+      "partNo": 6,
+      "passage": "Dear staff, the office ---(3)--- closed on Friday for repairs."
+    }
+  ],
+  "questions": [
+    {
+      "orderNo": 1,
+      "partNo": 1,
+      "group": "p1-1",
+      "options": { "A": "", "B": "", "C": "", "D": "" },
+      "answer": "A",
+      "explanation": "Người phụ nữ trong ảnh đang tưới cây.",
+      "difficulty": "easy"
+    },
+    {
+      "orderNo": 2,
+      "partNo": 2,
+      "group": "p2-1",
+      "options": { "A": "At nine o'clock.", "B": "On the second floor.", "C": "Yes, it does." },
+      "answer": "A",
+      "explanation": "Câu hỏi When cần câu trả lời về thời gian.",
+      "difficulty": "easy"
+    },
+    {
+      "orderNo": 3,
+      "partNo": 6,
+      "group": "p6-1",
+      "options": { "A": "will be", "B": "was", "C": "being", "D": "has" },
+      "answer": "A",
+      "explanation": "Việc sửa chữa diễn ra trong tương lai.",
+      "difficulty": "medium"
+    },
+    {
+      "orderNo": 4,
+      "partNo": 5,
+      "content": "The manager ------- the report before the meeting started.",
+      "options": { "A": "finish", "B": "had finished", "C": "finishing", "D": "has finish" },
+      "answer": "B",
+      "explanation": "Hành động xảy ra trước một hành động khác trong quá khứ dùng quá khứ hoàn thành.",
+      "difficulty": "medium"
+    }
+  ]
+}

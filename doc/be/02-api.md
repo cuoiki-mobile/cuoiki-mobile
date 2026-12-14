@@ -28,13 +28,16 @@
 | 400 | `VALIDATION_ERROR` | MSG-04 với mật khẩu; trường khác xem `details` |
 | 401 | `TOKEN_EXPIRED` | App tự làm mới token rồi gọi lại |
 | 401 | `SESSION_EXPIRED` | Refresh token hết hạn hoặc đã hủy. App về màn hình Đăng nhập, không thử lại |
-| 400 | `INVALID_RESET_CODE` | Mã đặt lại sai hoặc hết hạn |
 | 400 | `WRONG_PASSWORD` | Mật khẩu cũ không đúng (đổi mật khẩu, xóa tài khoản) |
 | 409 | `EXAM_INCOMPLETE` | Xuất bản đề chưa đủ câu |
 | 403 | `FORBIDDEN`, `ACCOUNT_DISABLED` | Không có quyền / tài khoản bị quản trị viên khóa |
 | 404 | `NOT_FOUND` | |
 | 409 | `ATTEMPT_CONFLICT` | UUID lượt thi đã thuộc người khác |
 | 429 | `RATE_LIMITED` | Gửi quá nhiều yêu cầu |
+
+Gọi API cần đăng nhập mà không có token, hoặc token sai, cũng trả `SESSION_EXPIRED`. Với `VALIDATION_ERROR`, `details.fields` là danh sách `{ path, message }`.
+
+Cấu trúc đầy đủ của từng request và response xem ở Swagger (`/docs`).
 
 Các thông điệp còn lại (MSG-05 đến MSG-13) do app tự hiển thị.
 
@@ -46,8 +49,6 @@ Các thông điệp còn lại (MSG-05 đến MSG-13) do app tự hiển thị.
 | POST | `/auth/login` | Khách | Đăng nhập |
 | POST | `/auth/refresh` | Khách | Đổi refresh token lấy cặp token mới |
 | POST | `/auth/logout` | Khách | Hủy refresh token gửi kèm, dùng được cả khi access token hết hạn |
-| POST | `/auth/forgot-password` | Khách | Gửi mã. Luôn trả 200 dù email có tồn tại hay không. Mỗi email tối đa 1 lần/phút, 5 lần/giờ |
-| POST | `/auth/reset-password` | Khách | `email`, `code`, `newPassword`. Hủy mọi phiên cũ |
 | GET | `/me` | HV | Hồ sơ, mục tiêu, cài đặt |
 | PATCH | `/me` | HV | `displayName`, `targetScore`, `targetDate` |
 | PATCH | `/me/settings` | HV | Nhắc học, thông báo đề mới, giao diện, cỡ chữ |
@@ -146,6 +147,7 @@ Các thông điệp còn lại (MSG-05 đến MSG-13) do app tự hiển thị.
 
 - App phải gửi đủ mọi câu của đề, câu bỏ trống có `chosen: null`. Thiếu câu hoặc có câu không thuộc đề thì trả `VALIDATION_ERROR`.
 - `timeSpentSec` nhỏ hơn `submittedAt - startedAt` là bình thường, vì đồng hồ dừng khi thoát app.
+- "Mọi câu của đề" tính theo `contentVersion` app gửi lên, nên đề tải về từ trước vẫn nộp được sau khi đề đã sửa.
 - App gửi các bài offline lần lượt theo `submittedAt` (BR-08).
 - Khai báo `/attempts/stats` trước `/attempts/:id` để Express không nhầm `stats` là id.
 
@@ -172,7 +174,7 @@ Câu trả lời ngữ pháp gửi qua `POST /practice/answers`.
 | GET | `/vocab/topics/:id/words` | HV | Từ trong chủ đề kèm trạng thái |
 | GET | `/vocab/due` | HV | `?date=`. Từ đến hạn và tổng số |
 | GET | `/vocab/words` | HV | `?status=known`, `?favorite=true`, `?mine=true` |
-| POST | `/vocab/reviews` | HV | Lô 1-100 lần ôn: `vocabId`, `known`, `reviewedAt`, `localDate` |
+| POST | `/vocab/reviews` | HV | `reviews`: lô 1-100 lần ôn: `vocabId`, `known`, `reviewedAt`, `localDate` |
 | PUT | `/vocab/words/:id/favorite` | HV | Yêu thích |
 | DELETE | `/vocab/words/:id/favorite` | HV | Bỏ yêu thích |
 | POST | `/vocab/words` | HV | Thêm từ cá nhân |
@@ -186,7 +188,7 @@ Câu trả lời ngữ pháp gửi qua `POST /practice/answers`.
 |---|---|---|---|
 | GET | `/home` | HV | `?date=`. Streak, biểu đồ tuần, XP, Level, mục tiêu, Part yếu, số thông báo chưa đọc |
 | GET | `/today` | HV | `?date=`. Tổng quan ngày, 3 nhiệm vụ, x/3, mục tiêu tự đặt |
-| POST | `/study-sessions` | HV | Lô phiên học: `id` (UUID), `localDate`, `seconds` |
+| POST | `/study-sessions` | HV | `sessions`: lô 1-100 phiên học: `id` (UUID), `localDate`, `seconds` |
 | POST | `/goals` | HV | Thêm mục tiêu của ngày |
 | PATCH | `/goals/:id` | HV | Sửa nội dung, đánh dấu xong |
 | DELETE | `/goals/:id` | HV | Xóa |

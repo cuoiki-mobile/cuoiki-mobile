@@ -1,0 +1,14 @@
+{
+  "admission": { "title": "Tuyển sinh", "content": "Nội dung đang được cập nhật." },
+  "contact": {
+    "title": "Liên hệ",
+    "content": "Nội dung đang được cập nhật.",
+    "email": null,
+    "phone": null,
+    "address": null
+  },
+  "about": {
+    "title": "Giới thiệu",
+    "content": "ProTOEIC Mobile là ứng dụng tự luyện thi TOEIC, được làm cho mục đích học tập."
+  }
+}

@@ -13,7 +13,7 @@ Cột "Tạm dùng" là phương án kế hoạch này đang theo. Các mục in
 | # | Câu hỏi | Tạm dùng | Ảnh hưởng nếu đổi | Hạn chốt |
 |---|---|---|---|---|
 | 1 | Bảng quy đổi điểm Nghe/Đọc (BR-02) | Bảng giả trong file JSON, mỗi phần 5-495 | Thay file JSON. Chưa có bảng thật thì chưa nghiệm thu được TC-16 | Trước GĐ 4 |
-| 2 | Đăng ký bằng số điện thoại (FR-01)? | Chỉ email | Cần thêm SMS OTP, vì quên mật khẩu đang đi qua email | **Trước GĐ 1** |
+| 2 | Đăng ký bằng số điện thoại (FR-01)? | Chỉ email | Phải đổi cột định danh tài khoản | **Trước GĐ 1** |
 | 3 | Bài thi dở lưu ở đâu? | Chỉ trong app. Server nhận bài đã nộp | Muốn làm tiếp trên máy khác thì cần thêm API lưu nháp | **Trước GĐ 4** |
 | 4 | "Thẻ đến hạn" gồm gì (Phụ lục B, mục 10)? | Chỉ từ vựng | Sửa cách đếm ở `/today` | Trước GĐ 6 |
 | 5 | Nhiệm vụ "làm 1 đề" tính thế nào? | Nộp 1 lượt thi trong ngày | Sửa điều kiện ở `/today` | Trước GĐ 6 |
@@ -32,7 +32,6 @@ Thẻ mục tiêu ở Trang chủ (SCR-02) có "số ngày còn lại" nhưng ER
 | Dữ liệu | MongoDB, Mongoose | Chạy dạng replica set để dùng được transaction. Atlas có sẵn, máy local thì cấu hình trong Docker Compose |
 | Kiểm tra đầu vào | Zod | Sinh tài liệu Swagger từ chính schema này bằng `zod-to-openapi` |
 | Đăng nhập | JWT (access token), bcrypt | Refresh token là chuỗi ngẫu nhiên, trong DB chỉ lưu bản băm |
-| Email | Nodemailer | Gửi mã đặt lại mật khẩu |
 | Ảnh, audio | Cloudinary | DB chỉ lưu URL và dung lượng |
 | Kiểm thử | Vitest, Supertest, mongodb-memory-server | Dùng `MongoMemoryReplSet` để test được transaction |
 | Bảo vệ | helmet, express-rate-limit | |
@@ -114,60 +113,60 @@ Không nằm trong 26 ngày trên, do bạn làm web phụ trách. Ước lượ
 
 Audio có thể tạo bằng công cụ đọc văn bản, nhưng cần kiểm tra điều khoản sử dụng. Trong lúc chờ, backend và app dùng đề giả do script sinh ra.
 
+**Trạng thái (14/12/2026):** phần code của cả 9 giai đoạn đã xong ở [backend/](../../backend/README.md), gồm test tự động. Các ô còn trống cần tài khoản cloud, nội dung thật hoặc app.
+
 ### Giai đoạn 0. Khung dự án
 
-- [ ] Khởi tạo TypeScript strict, ESLint, Prettier, script `dev`, `build`, `test`.
-- [ ] Docker Compose chạy MongoDB dạng replica set.
-- [ ] Đọc biến môi trường qua Zod, thiếu biến thì dừng ngay khi khởi động.
-- [ ] Middleware validate, xử lý lỗi theo một định dạng chung, ghi log có che mật khẩu và token.
-- [ ] Swagger tại `/docs`, kiểm tra sống tại `/health`.
-- [ ] GitHub Actions chạy lint và test.
+- [x] Khởi tạo TypeScript strict, ESLint, Prettier, script `dev`, `build`, `test`.
+- [x] Docker Compose chạy MongoDB dạng replica set.
+- [x] Đọc biến môi trường qua Zod, thiếu biến thì dừng ngay khi khởi động.
+- [x] Middleware validate, xử lý lỗi theo một định dạng chung, ghi log có che mật khẩu và token.
+- [x] Swagger tại `/docs`, kiểm tra sống tại `/health`.
+- [ ] GitHub Actions chạy lint và test. *Đã có file cấu hình, chưa chạy lần nào trên GitHub.*
 
 **Xong khi:** clone về, chạy theo README là gọi được `/health`; CI xanh.
 
-### Giai đoạn 1. Tài khoản (US-01, US-02, US-03, US-16)
+### Giai đoạn 1. Tài khoản (US-01, US-02, US-16)
 
-- [ ] Đăng ký, đăng nhập, làm mới token, đăng xuất.
-- [ ] Khóa 5 phút sau 5 lần sai liên tiếp, trả về số giây còn lại.
-- [ ] Quên mật khẩu bằng mã 6 số gửi qua email, hạn 15 phút, sai tối đa 5 lần.
-- [ ] Xem, sửa hồ sơ, đổi mật khẩu, xóa tài khoản; mục tiêu điểm 10-990, bội số 5.
-- [ ] Script tạo tài khoản quản trị đầu tiên. Đăng ký thường luôn ra quyền `user`.
-- [ ] Giới hạn số lần gửi mã theo từng email.
-- [ ] Middleware kiểm tra đăng nhập, quyền quản trị và tài khoản bị khóa.
+- [x] Đăng ký, đăng nhập, làm mới token, đăng xuất.
+- [x] Khóa 5 phút sau 5 lần sai liên tiếp, trả về số giây còn lại.
+- [x] Xem, sửa hồ sơ, đổi mật khẩu, xóa tài khoản; mục tiêu điểm 10-990, bội số 5.
+- [x] Script tạo tài khoản quản trị đầu tiên. Đăng ký thường luôn ra quyền `user`.
+- [x] Middleware kiểm tra đăng nhập, quyền quản trị và tài khoản bị khóa.
 
-**Xong khi:** TC-01 đến TC-07, TC-27 và TC-32 đạt ở mức API.
+**Xong khi:** TC-01 đến TC-06, TC-27 và TC-32 đạt ở mức API.
 
 ### Giai đoạn 2. Đề thi và dữ liệu mẫu (US-04 đến US-07, US-17)
 
-- [ ] Model đề, nhóm câu, câu hỏi; trạng thái nháp/xuất bản; kiểm tra 3 phương án với Part 2, 4 phương án với phần còn lại.
-- [ ] Script nhập đề từ JSON, chạy lại không tạo trùng, báo rõ câu nào sai cấu trúc.
-- [ ] Chốt file JSON mẫu để người soạn bắt đầu.
-- [ ] Script sinh đề giả: 1 đề 200 câu đúng BR-18 và 2 đề 100 câu, thuộc ít nhất 2 năm (có 2024).
-- [ ] Danh sách đề: lọc năm, Part, tìm không phân biệt hoa thường và dấu, phân trang, tổng số.
-- [ ] Chi tiết đề mở cho khách. Nội dung câu hỏi yêu cầu đăng nhập.
-- [ ] Tải ảnh, audio lên Cloudinary, kiểm tra audio tua được (hỗ trợ HTTP Range).
+- [x] Model đề, nhóm câu, câu hỏi; trạng thái nháp/xuất bản; kiểm tra 3 phương án với Part 2, 4 phương án với phần còn lại.
+- [x] Script nhập đề từ JSON, chạy lại không tạo trùng, báo rõ câu nào sai cấu trúc.
+- [x] Chốt file JSON mẫu để người soạn bắt đầu.
+- [x] Script sinh đề giả: 1 đề 200 câu đúng BR-18 và 2 đề 100 câu, thuộc ít nhất 2 năm (có 2024).
+- [x] Danh sách đề: lọc năm, Part, tìm không phân biệt hoa thường và dấu, phân trang, tổng số.
+- [x] Chi tiết đề mở cho khách. Nội dung câu hỏi yêu cầu đăng nhập.
+- [ ] Tải ảnh, audio lên Cloudinary, kiểm tra audio tua được (hỗ trợ HTTP Range). *Đã có code, mới thử với tệp lưu trên máy vì chưa có tài khoản Cloudinary.*
 - [ ] Deploy API và MongoDB Atlas qua HTTPS, để app và web dùng chung từ cuối S1.
 
 **Xong khi:** TC-08, TC-09, TC-10 đạt ở mức API; trả nội dung một đề 200 câu dưới 500 ms trên máy local.
 
 ### Giai đoạn 3. Luyện tập chấm ngay (US-08, US-09, US-25, US-35, US-36)
 
-- [ ] Nhận câu trả lời theo lô, dùng chung cho lúc online (1 câu) và đồng bộ sau (nhiều câu).
-- [ ] Chấm, lưu theo lần trả lời gần nhất, bỏ qua câu trả lời cũ hơn bản đang có.
-- [ ] Cộng 10 XP khi một câu đúng lần đầu, cập nhật hoạt động trong ngày.
-- [ ] Tiến độ theo đề và Part: đã làm, đúng, % chính xác, số câu sai.
-- [ ] Danh sách câu sai, đánh dấu câu, xóa tiến độ, lọc theo độ khó.
+- [x] Nhận câu trả lời theo lô, dùng chung cho lúc online (1 câu) và đồng bộ sau (nhiều câu).
+- [x] Chấm, lưu theo lần trả lời gần nhất, bỏ qua câu trả lời cũ hơn bản đang có.
+- [x] Cộng 10 XP khi một câu đúng lần đầu, cập nhật hoạt động trong ngày.
+- [x] Tiến độ theo đề và Part: đã làm, đúng, % chính xác, số câu sai.
+- [x] Danh sách câu sai, đánh dấu câu, xóa tiến độ, lọc theo độ khó.
 
 **Xong khi:** gửi cùng một lô hai lần, kể cả khi đồng hồ máy chạy nhanh, thì tiến độ, XP và số câu trong ngày không đổi; TC-36, TC-47, TC-48 đạt ở mức API.
 
 ### Giai đoạn 4. Nộp bài, chấm điểm, lịch sử (US-10 đến US-15, US-37, US-38)
 
-- [ ] Nhận bài nộp theo UUID, chấm, quy đổi điểm, thống kê theo Part.
-- [ ] Đề chỉ có phần Đọc thì không trả tổng điểm (BR-02).
-- [ ] Lịch sử mới nhất trước, lọc theo đề, dữ liệu cho biểu đồ điểm.
-- [ ] Mở lại chi tiết một lượt với đáp án tại lúc nộp.
+- [x] Nhận bài nộp theo UUID, chấm, quy đổi điểm, thống kê theo Part.
+- [x] Đề chỉ có phần Đọc thì không trả tổng điểm (BR-02).
+- [x] Lịch sử mới nhất trước, lọc theo đề, dữ liệu cho biểu đồ điểm.
+- [x] Mở lại chi tiết một lượt với đáp án tại lúc nộp.
 - [ ] Nhập đề thật vừa soạn xong, đối chiếu điểm bằng tay với một bài mẫu.
-- [ ] Unit test hàm chấm: bài trống, đúng hết, có câu bỏ trống, đề 100 câu.
+- [x] Unit test hàm chấm: bài trống, đúng hết, có câu bỏ trống, đề 100 câu.
 
 US-10, US-11, US-12 phần lớn nằm ở app. Server chỉ lưu cờ đánh dấu và số giây đã dùng trong bài nộp.
 
@@ -175,34 +174,34 @@ US-10, US-11, US-12 phần lớn nằm ở app. Server chỉ lưu cờ đánh d�
 
 ### Giai đoạn 5. Ngữ pháp và từ vựng (US-18, US-19, US-29 đến US-34)
 
-- [ ] Chủ đề ngữ pháp kèm tiến độ, bài lý thuyết, đánh dấu đã học, 10 câu ngẫu nhiên.
-- [ ] Trả lời câu ngữ pháp dùng lại toàn bộ giai đoạn 3.
-- [ ] Bộ từ, chủ đề, tìm kiếm; trạng thái thuộc, yêu thích.
-- [ ] Từ đến hạn và lịch ôn 1, 3, 7, 14, 30 ngày (BR-16).
-- [ ] Thêm, sửa, xóa từ cá nhân; chỉ chủ sở hữu truy cập được.
-- [ ] Bộ câu cho trò ghép từ với nghĩa.
+- [x] Chủ đề ngữ pháp kèm tiến độ, bài lý thuyết, đánh dấu đã học, 10 câu ngẫu nhiên.
+- [x] Trả lời câu ngữ pháp dùng lại toàn bộ giai đoạn 3.
+- [x] Bộ từ, chủ đề, tìm kiếm; trạng thái thuộc, yêu thích.
+- [x] Từ đến hạn và lịch ôn 1, 3, 7, 14, 30 ngày (BR-16).
+- [x] Thêm, sửa, xóa từ cá nhân; chỉ chủ sở hữu truy cập được.
+- [x] Bộ câu cho trò ghép từ với nghĩa.
 
 **Xong khi:** TC-24, TC-33, TC-41 đến TC-46 đạt ở mức API; unit test lịch ôn đi đủ 5 mức và trường hợp rớt về mức 1.
 
 ### Giai đoạn 6. Trang chủ, Hôm nay, XP (US-26, US-27, US-28, US-39, US-40)
 
-- [ ] Nhận phiên học (số giây) theo UUID.
-- [ ] Tính streak: hôm nay chưa học thì vẫn giữ streak đến hôm qua; bỏ trọn một ngày thì về 0.
-- [ ] API Trang chủ gộp: streak, biểu đồ tuần, XP, Level, mục tiêu, gợi ý Part yếu.
-- [ ] API Hôm nay: 3 nhiệm vụ và x/3, không có thẻ đến hạn thì nhiệm vụ ôn thẻ tính là xong.
-- [ ] Mục tiêu tự đặt, thông báo trong app, tìm kiếm toàn app.
+- [x] Nhận phiên học (số giây) theo UUID.
+- [x] Tính streak: hôm nay chưa học thì vẫn giữ streak đến hôm qua; bỏ trọn một ngày thì về 0.
+- [x] API Trang chủ gộp: streak, biểu đồ tuần, XP, Level, mục tiêu, gợi ý Part yếu.
+- [x] API Hôm nay: 3 nhiệm vụ và x/3, không có thẻ đến hạn thì nhiệm vụ ôn thẻ tính là xong.
+- [x] Mục tiêu tự đặt, thông báo trong app, tìm kiếm toàn app.
 
 **Xong khi:** TC-37 đến TC-40, TC-50, TC-51 đạt ở mức API; có unit test streak cho các mốc quanh 00:00.
 
 ### Giai đoạn 7. Offline, cài đặt, quản trị (US-20 đến US-24)
 
-- [ ] Làm API quản trị trước tiên, vì web đang chờ: đề, nhóm câu, câu hỏi, tải tệp, xuất bản, khóa/mở tài khoản.
-- [ ] Bật CORS cho đúng tên miền của web quản trị.
-- [ ] Gói đề offline: câu hỏi, danh sách tệp kèm dung lượng, số phiên bản.
-- [ ] Test đồng bộ: gửi lại, sai thứ tự, đề đã bị xóa hoặc đã sửa, hai thiết bị cùng gửi, đồng hồ máy chạy nhanh.
-- [ ] Lưu cài đặt nhắc học, giao diện, cỡ chữ.
-- [ ] Xuất bản đề lần đầu thì tạo thông báo cho người bật "Thông báo đề mới".
-- [ ] Tuyển sinh, phản hồi, video và vị trí đang xem.
+- [x] Làm API quản trị trước tiên, vì web đang chờ: đề, nhóm câu, câu hỏi, tải tệp, xuất bản, khóa/mở tài khoản.
+- [x] Bật CORS cho đúng tên miền của web quản trị.
+- [x] Gói đề offline: câu hỏi, danh sách tệp kèm dung lượng, số phiên bản.
+- [x] Test đồng bộ: gửi lại, sai thứ tự, đề đã bị xóa hoặc đã sửa, hai thiết bị cùng gửi, đồng hồ máy chạy nhanh.
+- [x] Lưu cài đặt nhắc học, giao diện, cỡ chữ.
+- [x] Xuất bản đề lần đầu thì tạo thông báo cho người bật "Thông báo đề mới".
+- [x] Tuyển sinh, phản hồi, video và vị trí đang xem.
 
 Thông báo nhắc học do app tự đặt trên máy, server không gửi. Giao diện quản trị do bạn làm web phụ trách; trước khi web xong thì dùng Swagger và file JSON.
 
@@ -210,10 +209,10 @@ Thông báo nhắc học do app tự đặt trên máy, server không gửi. Gia
 
 ### Giai đoạn 8. Hoàn thiện và deploy
 
-- [ ] Rà index bằng `explain()` cho danh sách đề, tiến độ, lịch sử, từ đến hạn.
-- [ ] Rà bảo mật: giới hạn tần suất, kích thước request, người dùng A không đọc được dữ liệu của B.
+- [x] Rà index bằng `explain()` cho danh sách đề, tiến độ, lịch sử, từ đến hạn.
+- [x] Rà bảo mật: giới hạn tần suất, kích thước request, người dùng A không đọc được dữ liệu của B.
 - [ ] Nhập dữ liệu thật lên server, sao lưu trước buổi demo.
-- [ ] Tài khoản demo có sẵn lịch sử, streak và từ đến hạn.
+- [x] Tài khoản demo có sẵn lịch sử, streak và từ đến hạn.
 - [ ] Chạy hết 12 flow trên app nối với server thật.
 
 **Xong khi:** app trên máy thật chạy được MVP qua mạng di động, và mở một đề dưới 2 giây (TC-28).
@@ -226,7 +225,7 @@ Thông báo nhắc học do app tự đặt trên máy, server không gửi. Gia
 |---|---|---|
 | US-01 | 1 | Đăng ký |
 | US-02 | 1 | Đăng nhập, phiên 30 ngày, khóa khi sai nhiều lần |
-| US-03 | 1 | Mã đặt lại mật khẩu qua email |
+| US-03 | - | Bỏ: bài tập lớn không gửi email, nên không có quên mật khẩu |
 | US-04 | 2 | Cho khách xem danh sách và chi tiết đề |
 | US-05 | 2 | Lọc theo năm, trả số lượng |
 | US-06 | 2 | Tìm theo từ khóa |

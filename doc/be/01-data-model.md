@@ -9,12 +9,12 @@ Quy ước: mọi collection có `createdAt`, `updatedAt`. Thời điểm lưu U
 | Collection | Trường chính | Index |
 |---|---|---|
 | `users` | `email` (chữ thường), `passwordHash`, `displayName`, `role` (user/admin), `status` (active/locked), `targetScore`, `targetDate`, `totalXp`, `settings` {`remindEnabled`, `remindTime`, `newExamNotify`, `theme`, `fontSize`} | unique `email` |
-| `refresh_tokens` | `userId`, `tokenHash`, `usedAt`, `expiresAt` | unique `tokenHash`; `userId`; TTL `expiresAt` |
+| `refresh_tokens` | `userId`, `sessionId`, `tokenHash`, `usedAt`, `expiresAt` | unique `tokenHash`; `userId`; `sessionId`; TTL `expiresAt` |
 | `login_attempts` | `email`, `failCount`, `lockUntil`, `expiresAt` | unique `email`; TTL `expiresAt` |
-| `password_resets` | `userId`, `codeHash`, `tries`, `expiresAt` | unique `userId`; TTL `expiresAt` |
 
 - Đếm lần sai theo email đã nhập, kể cả email không tồn tại. Nhờ vậy phản hồi không tiết lộ email nào có tài khoản.
 - Refresh token dùng rồi vẫn được chấp nhận thêm 60 giây tính từ `usedAt`. Mạng di động hay rớt đúng lúc app chưa kịp nhận token mới; không có khoảng này thì người dùng bị đăng xuất oan.
+- `sessionId` giữ nguyên qua các lần làm mới và có trong access token. Server kiểm tra phiên ở mỗi request, nên đăng xuất, đổi mật khẩu hay khóa tài khoản có tác dụng ngay. Refresh token cũ xuất hiện lại sau 60 giây thì cả phiên bị hủy.
 - TTL của MongoDB xóa trễ khoảng một phút, nên code vẫn phải tự so `expiresAt` và `lockUntil`.
 
 ## 2. Nội dung
@@ -23,8 +23,8 @@ Quy ước: mọi collection có `createdAt`, `updatedAt`. Thời điểm lưu U
 |---|---|---|
 | `exam_sets` | `name`, `year`, `description` | `year` |
 | `exams` | `setId`, `title`, `searchText`, `year`, `type` (full/reading/listening), `totalQuestions`, `durationMin`, `coverUrl`, `parts` [{`partNo`, `questionCount`}], `contentVersion`, `packageBytes`, `source`, `status` (draft/published), `publishedAt`, `deletedAt` | `{status, deletedAt, year}` |
-| `questions` | `examId` + `partNo` + `orderNo`, hoặc `topicId`; `groupId`, `content`, `options` [{`label`, `text`}], `correctOption`, `explanation`, `difficulty`, `deletedAt` | `{examId, orderNo}`; `{topicId, difficulty}` |
-| `question_groups` | `examId`, `partNo`, `passage`, `imageUrl`, `audioUrl`, `transcript` | `examId` |
+| `questions` | `examId` + `partNo` + `orderNo`, hoặc `topicId`; `groupId`, `content`, `options` [{`label`, `text`}], `correctOption`, `explanation`, `difficulty`, `addedInVersion`, `deletedInVersion`, `deletedAt` | unique `{examId, orderNo}` với câu chưa xóa; `{examId, addedInVersion}`; `{topicId, difficulty}` |
+| `question_groups` | `examId`, `partNo`, `passage`, `imageUrl`, `imageBytes`, `audioUrl`, `audioBytes`, `transcript` | `examId` |
 | `grammar_topics` | `title`, `searchText`, `orderNo`, `lessons` [{`_id`, `title`, `content`}] | `orderNo` |
 | `vocab_sets` | `name` | |
 | `vocab_topics` | `setId`, `name`, `searchText`, `wordCount` | `setId` |
@@ -34,6 +34,8 @@ Quy ước: mọi collection có `createdAt`, `updatedAt`. Thời điểm lưu U
 - Đoạn văn, ảnh, audio và transcript chỉ nằm ở `question_groups`, không nằm trong câu hỏi. Part 1-2 cũng dùng nhóm, mỗi nhóm một câu. Part 5 và câu ngữ pháp không cần nhóm.
 - Đề mới ở trạng thái `draft`, học viên không thấy. Chỉ chuyển sang `published` khi đủ câu: đề `full` đúng BR-18, đề `reading`/`listening` đủ 100 câu, vì bảng quy đổi điểm tính trên 100 câu mỗi phần.
 - Câu hỏi đã xuất bản chỉ xóa mềm. Lịch sử thi và danh sách câu sai vẫn cần đọc nội dung câu đó.
+- `addedInVersion`, `deletedInVersion` cho biết câu thuộc những phiên bản đề nào. Nhờ vậy kiểm tra được bài nộp từ đề offline cũ có đủ câu hay không.
+- Nội dung nhập từ file JSON có `importKey` (trường `code` trong file). Nhập lại cùng mã thì cập nhật, không tạo thêm.
 - Mỗi câu thuộc đúng một nơi: `examId` hoặc `topicId`.
 - `searchText` là tên đã bỏ dấu và chuyển chữ thường. Từ khóa người dùng nhập phải được escape trước khi đưa vào regex.
 - Sửa câu hỏi của đề thì tăng `contentVersion` và tính lại `packageBytes`. App thấy phiên bản mới hơn thì tải lại gói.
@@ -43,10 +45,10 @@ Quy ước: mọi collection có `createdAt`, `updatedAt`. Thời điểm lưu U
 | Collection | Trường chính | Index |
 |---|---|---|
 | `attempts` | `_id` (UUID từ app), `userId`, `examId`, `examTitle`, `contentVersion`, `startedAt`, `submittedAt`, `timeSpentSec`, `autoSubmitted`, `answers` [{`questionId`, `partNo`, `chosen`, `correctOption`, `isCorrect`, `flagged`}], `summary` {`correct`, `wrong`, `blank`, `byPart`}, `scoreListening`, `scoreReading`, `scoreTotal` | `{userId, submittedAt: -1}`; `{userId, examId, submittedAt: -1}` |
-| `practice_answers` | `userId`, `questionId`, `examId`, `partNo`, `topicId`, `chosen`, `isCorrect`, `answeredAt`, `clientAnsweredAt`, `resetAt`, `xpAwarded` | unique `{userId, questionId}`; `{userId, examId}`; `{userId, topicId}` |
+| `practice_answers` | `userId`, `questionId`, `examId`, `partNo`, `topicId`, `chosen`, `isCorrect`, `answeredAt`, `clientAnsweredAt`, `clampedTimes`, `resetAt`, `xpAwarded` | unique `{userId, questionId}`; `{userId, examId}`; `{userId, topicId}` |
 | `bookmarks` | `userId`, `questionId` | unique `{userId, questionId}` |
 | `lesson_progress` | `userId`, `lessonId`, `learnedAt` | unique `{userId, lessonId}` |
-| `user_vocab` | `userId`, `vocabId`, `status` (new/learning/known), `isFavorite`, `boxLevel` (1-5), `nextReview`, `lastReviewedAt`, `clientReviewedAt` | unique `{userId, vocabId}`; `{userId, nextReview}` |
+| `user_vocab` | `userId`, `vocabId`, `status` (new/learning/known), `isFavorite`, `boxLevel` (1-5), `nextReview`, `lastReviewedAt`, `clientReviewedAt`, `clampedTimes` | unique `{userId, vocabId}`; `{userId, nextReview}` |
 | `video_progress` | `userId`, `videoId`, `positionSec` | unique `{userId, videoId}` |
 
 200 câu trả lời nhúng trong một lượt thi chỉ khoảng vài chục KB, còn xa giới hạn 16 MB của một document.
@@ -70,6 +72,7 @@ Các bước trong mỗi mục dưới đây chạy trong một transaction.
 Đồng hồ máy người dùng có thể sai. Nếu `answeredAt`, `reviewedAt` hoặc `submittedAt` nằm ở tương lai so với server thì lấy giờ server, không từ chối. Nếu lưu nguyên giờ tương lai, mọi câu trả lời sau đó sẽ bị coi là cũ hơn và bị bỏ qua.
 
 - Lưu thêm giờ gốc app gửi (`clientAnsweredAt`, `clientReviewedAt`). Nhận lại đúng giờ gốc đó cho cùng câu hoặc cùng từ thì là gửi lặp, bỏ qua. Nếu không có bước này, mỗi lần gửi lặp sẽ nhận một giờ server mới và bị tính thêm lần nữa.
+- Chỉ nhớ giờ gốc gần nhất thì chưa đủ. Một lô trả lời cùng câu hai lần mà bị gửi lại thì lần đầu khác giờ gốc gần nhất, nên sẽ được tính lại. Vì vậy `clampedTimes` giữ tối đa 20 giờ gốc của các lần đã đổi sang giờ server.
 - Trong một lô, xử lý theo thứ tự giờ gốc tăng dần. Các bản ghi phải đổi sang giờ server thì mỗi bản cách nhau 1 ms để giữ thứ tự.
 - Khi đã đổi sang giờ server mà `localDate` lệch quá 1 ngày so với giờ đó thì dùng ngày hiện tại theo giờ Việt Nam.
 

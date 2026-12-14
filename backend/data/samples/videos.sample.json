@@ -1,0 +1,11 @@
+{
+  "kind": "videos",
+  "videos": [
+    {
+      "code": "intro",
+      "title": "Giới thiệu bài thi",
+      "url": "https://example.com/intro.mp4",
+      "durationSec": 300
+    }
+  ]
+}
