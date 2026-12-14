@@ -150,15 +150,29 @@ function applyAnswer(
   };
 }
 
-/** Không xóa document: giữ `xpAwarded` để không cày lại XP, `resetAt` để chặn câu trả lời cũ gửi muộn. */
+/**
+ * Không xóa document: giữ `xpAwarded` để không cày lại XP, `resetAt` để chặn câu trả lời cũ gửi muộn. Câu
+ * chưa có bản ghi cũng được tạo để giữ `resetAt`, vì câu trả lời của nó có thể đang chờ đồng bộ trên máy.
+ */
 export async function resetProgress(
   userId: Types.ObjectId,
   scope: { examId: Types.ObjectId } | { topicId: Types.ObjectId },
 ) {
-  await PracticeAnswer.updateMany(
-    { userId, ...scope },
-    { $set: { chosen: null, isCorrect: null, answeredAt: null, resetAt: new Date() } },
-  );
+  await inTransaction(async (session) => {
+    const questions = await Question.find(scope, { examId: 1, partNo: 1, topicId: 1 }, { session }).lean();
+    if (!questions.length) return;
+    const cleared = { chosen: null, isCorrect: null, answeredAt: null, resetAt: new Date() };
+    await PracticeAnswer.bulkWrite(
+      questions.map(({ _id, examId, partNo, topicId }) => ({
+        updateOne: {
+          filter: { userId, questionId: _id },
+          update: { $set: { examId, partNo, topicId, ...cleared } },
+          upsert: true,
+        },
+      })),
+      { session },
+    );
+  });
 }
 
 /** Ghép câu hỏi theo đúng thứ tự `ids`, kèm đoạn văn và trạng thái của người dùng. */

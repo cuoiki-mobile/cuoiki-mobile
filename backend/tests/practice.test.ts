@@ -149,6 +149,35 @@ describe('trả lời câu hỏi', () => {
     expect((await send(user, answer(q, false, new Date()))).body.results[0].status).toBe('applied');
   });
 
+  it('xóa tiến độ: câu làm trước lúc xóa mà server chưa từng nhận cũng bị bỏ qua', async () => {
+    const user = await newUser();
+    const [q1, q2] = questions as [Question, Question];
+    await send(user, answer(q1, true, minutesAgo(9)));
+    await user.delete(`/exams/${examId}/progress`);
+
+    const late = await send(user, answer(q1, true, minutesAgo(8)), answer(q2, true, minutesAgo(8)));
+    expect(late.body.results.map((r: { status: string }) => r.status)).toEqual(['ignored', 'ignored']);
+    expect(late.body.totalXp).toBe(10);
+    expect(await progressOf(user)).toMatchObject({ done: 0, correct: 0, wrong: 0 });
+    expect((await user.get('/practice/wrong')).body.total).toBe(0);
+
+    // Làm lại sau khi xóa: câu cũ không được cộng XP nữa, câu chưa từng đúng thì có.
+    const redo = await send(user, answer(q1, true, new Date()), answer(q2, true, new Date()));
+    expect(redo.body.results.map((r: { xpEarned: number }) => r.xpEarned)).toEqual([0, 10]);
+    expect(await progressOf(user)).toMatchObject({ done: 2, correct: 2 });
+  });
+
+  it('xóa tiến độ chủ đề ngữ pháp cũng chặn câu chưa từng nhận, không đụng tới đề', async () => {
+    const user = await newUser();
+    await send(user, answer(questions[0]!, true, minutesAgo(9)));
+    const topicId = (await user.get('/grammar/topics')).body.items[0].id as string;
+    const q = (await user.get(`/grammar/topics/${topicId}/questions`)).body.questions[0];
+    await user.delete(`/grammar/topics/${topicId}/progress`);
+    const late = { ...answer(q, true, minutesAgo(5)), chosen: q.correctOption };
+    expect((await send(user, late)).body.results[0].status).toBe('ignored');
+    expect(await progressOf(user)).toMatchObject({ done: 1 });
+  });
+
   it('lô gửi sai thứ tự: giữ lần trả lời mới nhất', async () => {
     const user = await newUser();
     const q = questions[0]!;

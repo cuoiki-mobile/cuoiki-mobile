@@ -104,7 +104,7 @@ Trả về:
 
 Trả `ok`. Hỏi lại người dùng bằng MSG-12 trước khi gọi.
 
-Gửi hết hàng đợi trước khi xóa. Nếu còn câu nằm trong hàng đợi mà server chưa từng nhận, câu đó gửi lên sau vẫn được tính và tiến độ vừa xóa sẽ hiện lại. XP đã có vẫn giữ, và làm đúng lại câu cũ không được cộng thêm.
+Câu làm trước lúc xóa mà gửi lên muộn sẽ bị bỏ qua (`ignored`) và không được cộng XP. Vì vậy hãy gửi hết hàng đợi trước khi xóa. XP đã có vẫn giữ, và làm đúng lại câu cũ không được cộng thêm.
 
 ## 3. Luyện tập
 

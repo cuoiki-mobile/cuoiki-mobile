@@ -87,7 +87,7 @@ Gửi lại cùng câu trả lời sẽ dừng ở bước 1, nên không cộng
 
 ### Xóa tiến độ
 
-Không xóa document. Đặt `chosen`, `isCorrect`, `answeredAt` về `null`, giữ `clientAnsweredAt` và ghi `resetAt`, giữ nguyên `xpAwarded`. Cách này chặn hai lỗi: cày XP bằng cách xóa rồi làm lại, và câu trả lời offline cũ đồng bộ muộn làm sống lại tiến độ đã xóa. Khi đếm tiến độ phải bỏ các document có `chosen: null` và các câu đã xóa mềm.
+Không xóa document. Đặt `chosen`, `isCorrect`, `answeredAt` về `null`, giữ `clientAnsweredAt` và ghi `resetAt`, giữ nguyên `xpAwarded`. Cách này chặn hai lỗi: cày XP bằng cách xóa rồi làm lại, và câu trả lời offline cũ đồng bộ muộn làm sống lại tiến độ đã xóa. Câu chưa có bản ghi cũng được tạo một bản chỉ để giữ `resetAt`, vì câu trả lời của nó có thể đang chờ đồng bộ trên máy. Khi đếm tiến độ phải bỏ các document có `chosen: null` và các câu đã xóa mềm.
 
 ### Nộp bài thi
 
