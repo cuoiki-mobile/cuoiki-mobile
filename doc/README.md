@@ -3,7 +3,8 @@
 Nhóm 4 người: 1 người làm backend, 2 người làm app Android, 1 người làm web quản trị kiêm nội dung và kiểm thử.
 
 - Plan chi tiết của backend: [be/README.md](be/README.md)
-- API dùng chung cho app và web: [be/02-api.md](be/02-api.md)
+- Mô tả API cho từng người: [Android 1](api/android-1.md), [Android 2](api/android-2.md), [Web](api/web.md). Đọc [quy ước chung](api/README.md) trước.
+- Bảng tóm tắt mọi API: [be/02-api.md](be/02-api.md)
 - Yêu cầu và test theo từng flow: [user-story](../user-story/README.md)
 
 ## 1. Ai làm gì
@@ -99,15 +100,15 @@ Tài liệu BA cho S1-S3 mỗi Sprint 2 tuần và S4 chỉ 1 tuần. S4 ở đ�
 | S2 | Soạn đề 200 câu, làm audio và ảnh | - | 6 |
 | S2 | Test flow 01, 02 | - | 0,5 |
 | S3 | Soạn ngữ pháp (5 chủ đề) và từ vựng (100 từ) | - | 2,5 |
-| S3 | Danh sách đề, nhập JSON, sửa câu, xem trước, với API giả | US-23 | 3 |
+| S3 | Danh sách đề, nhập JSON, sửa câu, xem trước, nối backend trên máy mình | US-23 | 3 |
 | S3 | Test flow 03, 04, 05 | - | 1 |
-| S4 | Nối API thật, tải ảnh/audio, xuất bản đề, khóa tài khoản | US-23 | 2 |
+| S4 | Nối server chung, tải ảnh/audio, xuất bản đề, khóa tài khoản | US-23 | 2 |
 | S4 | Test toàn bộ 12 flow, ghi kết quả | - | 2 |
 | S4 | Soạn đề Đọc thứ hai (bỏ được nếu thiếu thời gian) | - | 2 |
 
 **Lưu ý:**
 - Ở S1 và S2 ưu tiên đề thi, vì app và backend đều cần đề để test thật.
-- API quản trị đến S4 mới có, nên màn hình web ở S3 chạy với dữ liệu giả theo [API đã chốt](be/02-api.md).
+- API quản trị đã có trong code backend, nên màn hình web ở S3 gọi thẳng backend chạy trên máy mình. Xem [mô tả API cho web](api/web.md).
 - Kiểm tra JSON ngay trên web và chỉ rõ câu nào sai: thiếu phương án, thiếu đáp án, thiếu audio.
 
 ## 8. Phối hợp
@@ -122,7 +123,7 @@ Tài liệu BA cho S1-S3 mỗi Sprint 2 tuần và S4 chỉ 1 tuần. S4 ở đ�
 | Android 2 | Khung gọi API, Room | Android 1 | Giữa S1 |
 | Android 2 | Hàng đợi đồng bộ để gửi bài thi offline | Android 1 | Giữa S2 |
 | Cả app | Đề 200 câu kèm audio | Web | Cuối S2, trước đó dùng đề giả |
-| Web | API quản trị | BE | Đầu S4 |
+| Web | API quản trị trên server chung | BE | Đầu S4 |
 
 Trong lúc chờ, app và web làm với dữ liệu giả đúng định dạng trong [02-api.md](be/02-api.md). Ai muốn đổi API thì báo cả nhóm và sửa file này trước, sửa code sau.
 
