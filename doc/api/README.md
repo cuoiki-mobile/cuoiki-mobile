@@ -25,7 +25,7 @@ Mọi đường dẫn trong tài liệu đều nối sau `/api/v1`, ví dụ `ht
 
 - Cách chạy backend và nạp dữ liệu giả: [backend/README.md](../../backend/README.md).
 - Android chặn `http://` theo mặc định. Bản debug cần cho phép cleartext, bản nộp thì dùng HTTPS.
-- Với giả lập hoặc điện thoại thật, đặt `PUBLIC_URL` trong `.env` của backend thành đúng địa chỉ ở bảng trên trước khi chạy `npm run seed:fake`. Nếu không, link audio giả trỏ về `localhost` và app không tải được.
+- Với giả lập hoặc điện thoại thật, đặt `PUBLIC_URL` trong `.env` của backend thành đúng địa chỉ ở bảng trên rồi chạy lại backend. Nếu không, link ảnh, audio trỏ về `localhost` và app không tải được.
 - Sau `seed:fake`, chạy `npm run seed:demo` để tạo tài khoản `demo@protoeic.test`, mật khẩu `Demo12345`, có sẵn lịch sử thi, streak và từ đến hạn.
 
 ## 2. Quy ước gửi và nhận
@@ -251,7 +251,7 @@ Trả về đối tượng [`Me`](#me).
   "partNo": 3,
   "passage": null,
   "imageUrl": null,
-  "audioUrl": "https://res.cloudinary.com/demo/video/upload/p3-1.mp3",
+  "audioUrl": "https://api.example.com/uploads/3f2a9c1e-5b7d-4e8f-a1b2-c3d4e5f6a7b8.mp3",
   "transcript": "M: Good morning..."
 }
 ```

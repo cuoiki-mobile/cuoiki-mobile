@@ -249,7 +249,7 @@ Gửi:
 ```json
 {
   "partNo": 3,
-  "audioUrl": "https://res.cloudinary.com/demo/video/upload/p3-1.mp3",
+  "audioUrl": "https://api.example.com/uploads/3f2a9c1e-5b7d-4e8f-a1b2-c3d4e5f6a7b8.mp3",
   "audioBytes": 300000,
   "transcript": "M: Good morning..."
 }
@@ -265,7 +265,7 @@ Trả về `AdminGroup`, HTTP 201:
   "partNo": 3,
   "passage": null,
   "imageUrl": null,
-  "audioUrl": "https://res.cloudinary.com/demo/video/upload/p3-1.mp3",
+  "audioUrl": "https://api.example.com/uploads/3f2a9c1e-5b7d-4e8f-a1b2-c3d4e5f6a7b8.mp3",
   "transcript": "M: Good morning...",
   "imageBytes": 0,
   "audioBytes": 300000
@@ -345,12 +345,12 @@ await fetch(`${baseUrl}/admin/media`, {
 Trả về (HTTP 201):
 
 ```json
-{ "url": "https://res.cloudinary.com/demo/image/upload/p1-1.jpg", "bytes": 120000, "type": "image" }
+{ "url": "https://api.example.com/uploads/9b8c7d6e-1a2b-4c3d-8e9f-0a1b2c3d4e5f.jpg", "bytes": 120000, "type": "image" }
 ```
 
 Tải tệp lên chưa gắn vào câu nào cả. Chép `url` và `bytes` vào `imageUrl`, `imageBytes` (hoặc `audioUrl`, `audioBytes`) của nhóm câu, rồi lưu nhóm. Nhớ gửi `bytes`, vì app dùng số này để báo dung lượng đề.
 
-Sai định dạng hoặc quá 30 MB trả `VALIDATION_ERROR`. Server thật chưa cấu hình Cloudinary thì trả HTTP 503, báo BE.
+Sai định dạng hoặc quá 30 MB trả `VALIDATION_ERROR`. Chỉ nhận ảnh JPG, PNG, WebP và audio MP3, M4A.
 
 ## 6. Tài khoản
 

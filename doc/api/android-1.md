@@ -292,7 +292,7 @@ Trả về:
   "groups": ["<QuestionGroup>"],
   "questions": ["<Question>"],
   "files": [
-    { "url": "https://res.cloudinary.com/demo/video/upload/p3-1.mp3", "bytes": 300000, "type": "audio" }
+    { "url": "https://api.example.com/uploads/3f2a9c1e-5b7d-4e8f-a1b2-c3d4e5f6a7b8.mp3", "bytes": 300000, "type": "audio" }
   ]
 }
 ```
