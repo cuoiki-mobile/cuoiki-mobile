@@ -11,6 +11,8 @@ ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
+# Thư mục tệp tải lên. Volume gắn vào đây nhận quyền của user node.
+RUN mkdir uploads && chown node:node uploads
 USER node
 EXPOSE 3000
 CMD ["node", "dist/src/server.js"]

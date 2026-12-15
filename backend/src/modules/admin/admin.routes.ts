@@ -1,5 +1,5 @@
-import { env } from '../../config/env.js';
 import { adminExamDto, dateTimeOut, groupDto, idOut, questionDto, toQuestion } from '../../lib/dto.js';
+import { mediaUrl } from '../../lib/media-url.js';
 import { ApiRouter, ok, okResponse, paged } from '../../lib/route.js';
 import {
   difficulty,
@@ -21,7 +21,7 @@ const api = new ApiRouter('Quản trị');
 const access = 'admin' as const;
 const params = idParams;
 
-const url = z.url({ protocol: /^https?$/ }).max(1000);
+const url = mediaUrl;
 const text = z.string().max(20_000);
 const bytes = z.number().int().min(0);
 
@@ -234,13 +234,13 @@ api.add(
   '/admin/media',
   {
     access,
-    summary: 'Tải lên một ảnh hoặc audio, tối đa 30 MB',
+    summary: 'Tải lên một ảnh hoặc audio, tối đa 30 MB. Chép `url` nhận được vào đề hoặc nhóm câu',
     multipart: z.object({ file: z.string().openapi({ format: 'binary' }) }),
     before: [receiveFile],
     response: z.strictObject({ url: z.string(), bytes: z.number(), type: z.enum(['image', 'audio']) }),
     status: 201,
   },
-  ({ req }) => saveMedia(req.file, env.PUBLIC_URL ?? `${req.protocol}://${req.get('host')}`),
+  ({ req }) => saveMedia(req.file),
 );
 
 const userRow = z

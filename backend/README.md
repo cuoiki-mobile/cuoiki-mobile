@@ -19,7 +19,7 @@ Kiểm tra: <http://localhost:3000/health>. Tài liệu API: <http://localhost:3
 
 Không dùng Docker thì chạy `mongod --replSet rs0` rồi gọi `rs.initiate()` một lần. MongoDB chạy đơn lẻ không dùng được, vì backend cần transaction.
 
-Giả lập Android gọi máy mình qua `http://10.0.2.2:3000`. Khi đó đặt `PUBLIC_URL=http://10.0.2.2:3000` trước khi chạy `seed:fake`, để app tải được audio giả.
+Giả lập Android gọi máy mình qua `http://10.0.2.2:3000`. Khi đó đặt `PUBLIC_URL=http://10.0.2.2:3000` rồi chạy lại server, để link ảnh, audio trả về đúng địa chỉ.
 
 ## Lệnh
 
@@ -33,13 +33,41 @@ Giả lập Android gọi máy mình qua `http://10.0.2.2:3000`. Khi đó đặt
 | `npm run seed:demo`                                   | Tạo lại `demo@protoeic.test` (mật khẩu `Demo12345`, production phải đặt `DEMO_PASSWORD`) có streak, lịch sử thi và từ đến hạn |
 | `npm run explain`                                     | Kiểm tra các truy vấn chính có dùng index                                                                                     |
 
-Khi chưa cấu hình `CLOUDINARY_URL`, tệp tải lên nằm ở thư mục `uploads/`.
+Ảnh, audio tải lên lưu ở thư mục `uploads/` trên server. DB chỉ lưu đường dẫn `/uploads/<tên>`, API ghép thêm `PUBLIC_URL` khi trả về, nên đổi tên miền không làm hỏng link.
 
 ## Deploy
 
-Có sẵn [Dockerfile](Dockerfile). Biến bắt buộc: `NODE_ENV=production`, `MONGODB_URI` (Atlas), `JWT_SECRET`. Nên có `CLOUDINARY_URL`, `CORS_ORIGINS` (tên miền web quản trị) và `TRUST_PROXY=1` nếu chạy sau một proxy như Render. Thiếu `TRUST_PROXY` thì mọi người dùng bị tính chung một IP khi giới hạn tần suất.
+Chạy trên một VPS có Docker. [docker-compose.prod.yml](docker-compose.prod.yml) gồm MongoDB, API và Caddy. Caddy tự xin chứng chỉ HTTPS, cần thiết vì Android mặc định chặn link `http://`.
 
-Bộ đếm giới hạn tần suất nằm trong bộ nhớ, nên chỉ chạy một server.
+1. Trỏ tên miền (ví dụ `api.tenmien.com`) về IP của VPS, mở cổng 80 và 443.
+2. Clone repo, vào thư mục `backend`, tạo `.env`:
+
+   ```bash
+   JWT_SECRET=<chuỗi ngẫu nhiên, xem .env.example>
+   DOMAIN=api.tenmien.com
+   PUBLIC_URL=https://api.tenmien.com
+   CORS_ORIGINS=https://<tên miền web quản trị>
+   ```
+
+3. Chạy:
+
+   ```bash
+   docker compose -f docker-compose.prod.yml up -d --build
+   docker compose -f docker-compose.prod.yml exec -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... api node dist/scripts/create-admin.js
+   ```
+
+Cập nhật code thì `git pull` rồi chạy lại lệnh `up` ở trên. Dữ liệu và tệp tải lên nằm trong volume nên không mất. Chỉ `down -v` mới xóa chúng.
+
+Sao lưu, nên làm trước buổi demo:
+
+```bash
+docker compose -f docker-compose.prod.yml exec -T mongo mongodump --archive --gzip > db-$(date +%F).gz
+docker compose -f docker-compose.prod.yml exec -T api tar czf - -C /app uploads > uploads-$(date +%F).tgz
+```
+
+Khôi phục DB: `docker compose -f docker-compose.prod.yml exec -T mongo mongorestore --archive --gzip --drop < db-<ngày>.gz`.
+
+Bộ đếm giới hạn tần suất nằm trong bộ nhớ và tệp nằm trên ổ đĩa của máy, nên chỉ chạy một server.
 
 ## Cách tổ chức code
 

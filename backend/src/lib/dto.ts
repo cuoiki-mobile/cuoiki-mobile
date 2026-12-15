@@ -1,4 +1,5 @@
 import type { IExam, IQuestion, IQuestionGroup } from '../models/index.js';
+import { toPublicUrlOrNull } from './media-url.js';
 import { difficulty, examType, label, z } from './zod.js';
 
 /** Hình dạng dữ liệu trả về, dùng chung cho nhiều module. */
@@ -44,8 +45,8 @@ export const toGroup = (group: IQuestionGroup) => ({
   id: group._id,
   partNo: group.partNo,
   passage: group.passage,
-  imageUrl: group.imageUrl,
-  audioUrl: group.audioUrl,
+  imageUrl: toPublicUrlOrNull(group.imageUrl),
+  audioUrl: toPublicUrlOrNull(group.audioUrl),
   transcript: group.transcript,
 });
 
@@ -128,7 +129,7 @@ export const toExam = (exam: IExam, setNames: Map<string, string>) => ({
   type: exam.type,
   totalQuestions: exam.totalQuestions,
   durationMin: exam.durationMin,
-  coverUrl: exam.coverUrl,
+  coverUrl: toPublicUrlOrNull(exam.coverUrl),
   parts: exam.parts.map(({ partNo, questionCount }) => ({ partNo, questionCount })),
   contentVersion: exam.contentVersion,
   packageBytes: exam.packageBytes,

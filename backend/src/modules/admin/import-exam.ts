@@ -2,6 +2,7 @@ import type { ClientSession, Types } from 'mongoose';
 import { DEFAULT_DURATION_MIN } from '../../config/constants.js';
 import { inTransaction } from '../../lib/db.js';
 import { invalid, type FieldIssue } from '../../lib/errors.js';
+import { mediaUrl } from '../../lib/media-url.js';
 import { difficulty, examType, label, partNo, z } from '../../lib/zod.js';
 import { Exam, Question, QuestionGroup, type IQuestion, type Label } from '../../models/index.js';
 import { needsGroup, partsOf, questionErrors } from '../exams/structure.js';
@@ -10,7 +11,7 @@ import { refreshExam, toExamDoc } from './exam-editor.js';
 export const code = z
   .string()
   .regex(/^[a-z0-9][a-z0-9-]{1,60}$/, 'mã chỉ gồm chữ thường, số và dấu gạch ngang');
-const url = z.url({ protocol: /^https?$/ });
+const url = mediaUrl;
 const text = z.string().max(20_000);
 
 export const questionFile = z.object({

@@ -29,10 +29,11 @@ Thẻ mục tiêu ở Trang chủ (SCR-02) có "số ngày còn lại" nhưng ER
 | Phần | Chọn | Ghi chú |
 |---|---|---|
 | Nền | Node.js, TypeScript (strict), Express 5 | |
-| Dữ liệu | MongoDB, Mongoose | Chạy dạng replica set để dùng được transaction. Atlas có sẵn, máy local thì cấu hình trong Docker Compose |
+| Dữ liệu | MongoDB, Mongoose | Chạy dạng replica set để dùng được transaction, cấu hình sẵn trong Docker Compose |
 | Kiểm tra đầu vào | Zod | Sinh tài liệu Swagger từ chính schema này bằng `zod-to-openapi` |
 | Đăng nhập | JWT (access token), bcrypt | Refresh token là chuỗi ngẫu nhiên, trong DB chỉ lưu bản băm |
-| Ảnh, audio | Cloudinary | DB chỉ lưu URL và dung lượng |
+| Ảnh, audio | Lưu trên ổ đĩa VPS | DB chỉ lưu đường dẫn và dung lượng |
+| Deploy | Docker Compose, Caddy | Một VPS chạy MongoDB, API; Caddy tự lấy HTTPS |
 | Kiểm thử | Vitest, Supertest, mongodb-memory-server | Dùng `MongoMemoryReplSet` để test được transaction |
 | Bảo vệ | helmet, express-rate-limit | |
 
@@ -122,7 +123,7 @@ Audio có thể tạo bằng công cụ đọc văn bản, nhưng cần kiểm t
 - [x] Đọc biến môi trường qua Zod, thiếu biến thì dừng ngay khi khởi động.
 - [x] Middleware validate, xử lý lỗi theo một định dạng chung, ghi log có che mật khẩu và token.
 - [x] Swagger tại `/docs`, kiểm tra sống tại `/health`.
-- [ ] GitHub Actions chạy lint và test. *Đã có file cấu hình, chưa chạy lần nào trên GitHub.*
+- [x] GitHub Actions chạy lint và test.
 
 **Xong khi:** clone về, chạy theo README là gọi được `/health`; CI xanh.
 
@@ -144,8 +145,8 @@ Audio có thể tạo bằng công cụ đọc văn bản, nhưng cần kiểm t
 - [x] Script sinh đề giả: 1 đề 200 câu đúng BR-18 và 2 đề 100 câu, thuộc ít nhất 2 năm (có 2024).
 - [x] Danh sách đề: lọc năm, Part, tìm không phân biệt hoa thường và dấu, phân trang, tổng số.
 - [x] Chi tiết đề mở cho khách. Nội dung câu hỏi yêu cầu đăng nhập.
-- [ ] Tải ảnh, audio lên Cloudinary, kiểm tra audio tua được (hỗ trợ HTTP Range). *Đã có code, mới thử với tệp lưu trên máy vì chưa có tài khoản Cloudinary.*
-- [ ] Deploy API và MongoDB Atlas qua HTTPS, để app và web dùng chung từ cuối S1.
+- [x] Tải ảnh, audio lên server, kiểm tra audio tua được (hỗ trợ HTTP Range).
+- [ ] Deploy API và MongoDB lên VPS qua HTTPS, để app và web dùng chung từ cuối S1.
 
 **Xong khi:** TC-08, TC-09, TC-10 đạt ở mức API; trả nội dung một đề 200 câu dưới 500 ms trên máy local.
 

@@ -219,7 +219,7 @@ Phần "Tiếp tục làm bài" ở Trang chủ lấy từ bài dở lưu trên 
 | POST | `/admin/exams/:id/questions` | QT | Thêm câu hỏi |
 | PATCH | `/admin/questions/:id` | QT | Sửa câu, đáp án, giải thích |
 | DELETE | `/admin/questions/:id` | QT | Xóa mềm. Đề đang xuất bản chuyển về nháp vì thiếu câu |
-| POST | `/admin/media` | QT | Tải ảnh, audio lên Cloudinary |
+| POST | `/admin/media` | QT | Tải ảnh, audio lên server. Trả `url` và `bytes` để gắn vào đề hoặc nhóm câu |
 | GET | `/admin/users` | QT | `?q=` |
 | PATCH | `/admin/users/:id/status` | QT | Khóa, mở khóa |
 

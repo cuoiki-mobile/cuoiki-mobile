@@ -42,11 +42,10 @@ async function writeFakeMedia(): Promise<FakeMedia> {
   await mkdir(UPLOAD_DIR, { recursive: true });
   await writeFile(path.join(UPLOAD_DIR, 'fake-audio.wav'), audio);
   await writeFile(path.join(UPLOAD_DIR, 'fake-image.png'), image);
-  const base = `${env.PUBLIC_URL ?? `http://localhost:${env.PORT}`}/uploads`;
   return {
-    audioUrl: `${base}/fake-audio.wav`,
+    audioUrl: '/uploads/fake-audio.wav',
     audioBytes: audio.length,
-    imageUrl: `${base}/fake-image.png`,
+    imageUrl: '/uploads/fake-image.png',
     imageBytes: image.length,
   };
 }

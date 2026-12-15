@@ -227,6 +227,20 @@ it('tải tệp lên, audio tua được', async () => {
   expect(part.status).toBe(206);
   expect(part.headers['content-range']).toBe('bytes 100-199/1000');
 
+  // DB chỉ lưu đường dẫn, link trả ra ghép với PUBLIC_URL.
+  const exam = (
+    await admin.post('/admin/exams', { title: 'Đề media', year: 2026, type: 'listening', source: 'x' })
+  ).body;
+  const group = (await admin.post(`/admin/exams/${exam.id}/groups`, { partNo: 2, audioUrl: body.url })).body;
+  expect(group.audioUrl).toBe(body.url);
+  expect((await QuestionGroup.findById(group.id).lean())!.audioUrl).toBe(pathname);
+  const external = 'https://cdn.example.com/uploads/a.mp3';
+  const patched = await admin.patch(`/admin/groups/${group.id}`, { audioUrl: external, imageUrl: pathname });
+  expect(patched.body).toMatchObject({ audioUrl: external, imageUrl: body.url });
+  for (const audioUrl of ['javascript:alert(1)', '/uploads/../.env', '/etc/passwd', 'ftp://x.com/a.mp3']) {
+    expectError(await admin.patch(`/admin/groups/${group.id}`, { audioUrl }), 400, 'VALIDATION_ERROR');
+  }
+
   expectError((await upload('text/html')) as never, 400, 'VALIDATION_ERROR');
   expectError(await admin.post('/admin/media'), 400, 'VALIDATION_ERROR');
   const truncated = await raw()

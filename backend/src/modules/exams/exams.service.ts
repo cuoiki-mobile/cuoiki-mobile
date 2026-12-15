@@ -1,6 +1,7 @@
 import type { ClientSession, QueryFilter, Types } from 'mongoose';
 import { inTransaction } from '../../lib/db.js';
 import { toExam, toGroup, toProgress, toQuestion } from '../../lib/dto.js';
+import { toPublicUrl } from '../../lib/media-url.js';
 import { AppError } from '../../lib/errors.js';
 import { searchFilter } from '../../lib/text.js';
 import { skipOf, type PageQuery } from '../../lib/zod.js';
@@ -137,8 +138,8 @@ export function packageContent(allGroups: IQuestionGroup[], questions: IQuestion
   const groups = allGroups.filter((group) => used.has(group._id.toString()));
   const files = new Map<string, PackageFile>();
   for (const { imageUrl, imageBytes, audioUrl, audioBytes } of groups) {
-    if (imageUrl) files.set(imageUrl, { url: imageUrl, bytes: imageBytes, type: 'image' });
-    if (audioUrl) files.set(audioUrl, { url: audioUrl, bytes: audioBytes, type: 'audio' });
+    if (imageUrl) files.set(imageUrl, { url: toPublicUrl(imageUrl), bytes: imageBytes, type: 'image' });
+    if (audioUrl) files.set(audioUrl, { url: toPublicUrl(audioUrl), bytes: audioBytes, type: 'audio' });
   }
   return { groups: groups.map(toGroup), questions: questions.map(toQuestion), files: [...files.values()] };
 }

@@ -29,7 +29,7 @@ Số câu mỗi Part của đề `full`: 6, 25, 39, 30, 30, 16, 54. Chưa đủ 
 
 Part 1 và 2 được để trống lời phương án vì người học nghe trong audio.
 
-Tải ảnh và audio lên trước qua `POST /admin/media`, rồi chép `url` và `bytes` nhận được vào nhóm. `bytes` dùng để báo dung lượng khi người học tải đề về máy.
+Tải ảnh và audio lên trước qua `POST /admin/media`, rồi chép `url` và `bytes` nhận được vào nhóm. Server tự lưu link của chính nó dưới dạng `/uploads/<tên>`, nên viết thẳng đường dẫn đó vào file cũng được. `bytes` dùng để báo dung lượng khi người học tải đề về máy.
 
 ## Ngữ pháp, từ vựng, video
 

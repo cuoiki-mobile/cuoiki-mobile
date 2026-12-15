@@ -55,7 +55,8 @@ export function createApp() {
     res.json(document);
   });
   app.use('/docs', swaggerUi.serve, swaggerUi.setup(document));
-  if (env.NODE_ENV !== 'production') app.use('/uploads', express.static(UPLOAD_DIR));
+  // Tên tệp là UUID nên nội dung không bao giờ đổi, cho app và trình duyệt lưu đệm lâu.
+  app.use('/uploads', express.static(UPLOAD_DIR, { immutable: true, maxAge: '365d', index: false }));
 
   app.use(API_PREFIX, globalLimiter);
   for (const router of [auth, users, exams, practice, attempts, grammar, vocab, activity, content, admin]) {
